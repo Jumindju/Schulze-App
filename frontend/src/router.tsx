@@ -1,7 +1,9 @@
-import { createBrowserRouter } from "react-router";
-import { RootLayout } from "./layouts/RootLayout";
+import { createBrowserRouter } from 'react-router';
+import { RootLayout } from './layouts/RootLayout';
 
-export const router = createBrowserRouter([{
-    path: "/",
-    Component: RootLayout
-}])
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    Component: RootLayout,
+  },
+]);

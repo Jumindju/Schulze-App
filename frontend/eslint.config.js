@@ -35,6 +35,7 @@ export default defineConfig([
       ...jsxA11y.configs.recommended.rules,
       ...reactRouter.configs.recommended.rules, // React Router v7 rules
       // Add or override rules as you see fit
+      'react/react-in-jsx-scope': 'off',
     },
   },
 ]);
