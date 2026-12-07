@@ -8,10 +8,10 @@ export const RootLayout = () => {
           <span className="material-symbols-outlined rounded-full bg-primary p-2 text-white">
             agriculture
           </span>
-          <span className="text-2xl font-bold text-primary">Test Title</span>
+          <span className="text-2xl font-bold text-primary">Schulze App</span>
         </NavLink>
       </nav>
-      <main>
+      <main className="p-2 md:p-4">
         <Outlet />
       </main>
     </div>
