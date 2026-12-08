@@ -1,0 +1,53 @@
+services:
+  postgresql:
+    image: postgres:17.10-alpine
+    restart: unless-stopped
+
+    ports:
+      - 5432:5432
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PW}
+      POSTGRES_DB: postgres
+      ZITADEL_DB_USER: ${ZITADEL_DB_USER:?Set ZITADEL_DB_USER}
+      ZITADEL_DB_PASSWORD: ${ZITADEL_DB_PASSWORD:?Set ZITADEL_DB_PASSWORD}
+      SCHULZE_DB_USER: ${SCHULZE_DB_USER:?Set SCHULZE_DB_USER}
+      SCHULZE_DB_PASSWORD: ${SCHULZE_DB_PASSWORD:?Set SCHULZE_DB_PASSWORD}
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          psql -U "$$POSTGRES_USER" -d zitadel -v ON_ERROR_STOP=1 -c 'SELECT 1' >/dev/null &&
+          psql -U "$$POSTGRES_USER" -d schulze_app -v ON_ERROR_STOP=1 -c 'SELECT 1' >/dev/null
+      interval: 10s
+      timeout: 30s
+      retries: 10
+      start_period: 20s
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data:rw
+      - ./postgres-init/01-create-databases.sh:/docker-entrypoint-initdb.d/01-create-databases.sh:ro
+    networks:
+      - schulze-app
+
+  redis:
+    image: redis:7.4.9-alpine
+    restart: unless-stopped
+    profiles:
+      - cache
+    command:
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+    networks:
+      - schulze-app
+
+networks:
+  schulze-app:
+    name: schulze-app
+
+volumes:
+  postgres-data:
