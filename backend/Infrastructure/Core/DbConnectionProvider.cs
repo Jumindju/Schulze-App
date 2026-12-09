@@ -18,7 +18,6 @@ public class DbConnectionProvider : IDbConnectionProvider
             throw new ArgumentException("PostgreSQL connection string not provided");
         }
 
-        Console.WriteLine(connectionString);
         _dbConnection = new NpgsqlConnection(connectionString);
     }
 
