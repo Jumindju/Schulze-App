@@ -7,6 +7,7 @@ import { activateLocale, detectLocale } from "./i18n";
 import { I18nProvider } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { AuthProvider } from "@zitadel/react-auth";
+import { ColorModeProvider } from "./providers/ColorModeProvider";
 
 const { VITE_ZITADEL_AUTHORITY, VITE_ZITADEL_CLIENT_ID } = import.meta.env;
 
@@ -35,7 +36,9 @@ createRoot(document.getElementById("root")!).render(
           );
         }}
       >
-        <RouterProvider router={router} />
+        <ColorModeProvider>
+          <RouterProvider router={router} />
+        </ColorModeProvider>
       </AuthProvider>
     </I18nProvider>
   </StrictMode>
