@@ -1,4 +1,3 @@
-using System;
 using System.Security.Claims;
 using Application.Abstractions.Cache;
 using Application.Abstractions.Persistence;
@@ -19,7 +18,7 @@ public class UserProviderService(
     {
         var cacheKey = $"user_sub_{sub}";
 
-        var userInCache = await userCache.GetFromCache(cacheKey, () => userRepository.GetByZitadelId(sub, cancellationToken));
+        var userInCache = await userCache.GetFromCache(cacheKey, () => userRepository.GetByZitadelId(sub, cancellationToken), cancellationToken);
         if (userInCache is not null)
         {
             return userInCache;
