@@ -7,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddCarter();
 
+builder.Services.AddHttpContextAccessor();
+
 builder.AddInfrastructureServices();
 builder.AddApplicationServices();
 

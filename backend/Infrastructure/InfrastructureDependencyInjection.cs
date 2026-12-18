@@ -1,6 +1,9 @@
-using Domain.Abstractions.Repositories.Database;
+using Application.Abstractions.Cache;
+using Application.Abstractions.Persistence;
 using Infrastructure.Abstraction;
+using Infrastructure.Cache;
 using Infrastructure.Core;
+using Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -12,7 +15,17 @@ public static class InfrastructureDependencyInjection
     {
         public void AddInfrastructureServices()
         {
+            Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
+
+            // Core
+            host.Services.AddMemoryCache();
             host.Services.AddSingleton<IDbConnectionProvider, DbConnectionProvider>();
+
+            // Cache services
+            host.Services.AddScoped<IUserCache, UserCache>();
+
+            // Repositories
+            host.Services.AddScoped<IUserRepository, UserRepository>();
         }
     }
 }

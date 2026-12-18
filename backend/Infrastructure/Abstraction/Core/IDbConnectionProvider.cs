@@ -5,5 +5,5 @@ namespace Infrastructure.Abstraction;
 
 public interface IDbConnectionProvider
 {
-    IDbConnection DatabaseConnection { get; }
+    IDbConnection GetConnection();
 }

@@ -8,7 +8,7 @@ namespace Infrastructure.Core;
 
 public class DbConnectionProvider : IDbConnectionProvider
 {
-    private readonly IDbConnection _dbConnection;
+    private readonly string _connectionString;
 
     public DbConnectionProvider(IConfiguration configuration)
     {
@@ -18,8 +18,9 @@ public class DbConnectionProvider : IDbConnectionProvider
             throw new ArgumentException("PostgreSQL connection string not provided");
         }
 
-        _dbConnection = new NpgsqlConnection(connectionString);
+        _connectionString = connectionString;
     }
 
-    public IDbConnection DatabaseConnection => _dbConnection;
+    public IDbConnection GetConnection()
+      => new NpgsqlConnection(_connectionString);
 }
